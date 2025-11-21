@@ -33,6 +33,7 @@ void update()
 void draw()
 {
     // TODO
+    game_frame++;
 
     draw_level();
     draw_paddle();
@@ -54,8 +55,8 @@ int main()
     while (!WindowShouldClose()) {
         BeginDrawing();
 
-        draw();
         update();
+        draw();
 
         EndDrawing();
     }
