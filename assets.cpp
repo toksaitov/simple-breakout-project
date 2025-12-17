@@ -4,7 +4,7 @@
 
 void load_fonts()
 {
-    menu_font = LoadFontEx("data/fonts/ARCADECLASSIC.TTF", 256, nullptr, 0);
+    menu_font = LoadFontEx(ASSETS_PATH"fonts/ARCADECLASSIC.TTF", 256, nullptr, 0);
 }
 
 void unload_fonts()
@@ -14,11 +14,11 @@ void unload_fonts()
 
 void load_textures()
 {
-    wall_texture = LoadTexture("data/images/wall.png");
-    void_texture = LoadTexture("data/images/void.png");
-    block_texture = LoadTexture("data/images/block.png");
-    paddle_texture = LoadTexture("data/images/paddle.png");
-    ball_sprite = load_sprite("data/images/ball/ball", ".png", 8, true, 10);
+    wall_texture = LoadTexture(ASSETS_PATH"images/wall.png");
+    void_texture = LoadTexture(ASSETS_PATH"images/void.png");
+    block_texture = LoadTexture(ASSETS_PATH"images/block.png");
+    paddle_texture = LoadTexture(ASSETS_PATH"images/paddle.png");
+    ball_sprite = load_sprite(ASSETS_PATH"images/ball/ball", ".png", 8, true, 10);
 }
 
 void unload_textures()
@@ -33,8 +33,8 @@ void unload_textures()
 void load_sounds()
 {
     InitAudioDevice();
-    win_sound = LoadSound("data/sounds/win.wav");
-    lose_sound = LoadSound("data/sounds/lose.wav");
+    win_sound = LoadSound(ASSETS_PATH"sounds/win.wav");
+    lose_sound = LoadSound(ASSETS_PATH"sounds/lose.wav");
 }
 
 void unload_sounds()

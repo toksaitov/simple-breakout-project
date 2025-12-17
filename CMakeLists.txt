@@ -3,8 +3,18 @@ project(breakout)
 
 set(CMAKE_CXX_STANDARD 20)
 
-find_package(raylib CONFIG REQUIRED)
-find_package(glfw3  CONFIG REQUIRED)
+include(FetchContent)
+
+# raylib
+set(RAYLIB_VERSION 5.5)
+FetchContent_Declare(
+        raylib
+        DOWNLOAD_EXTRACT_TIMESTAMP OFF
+        URL https://github.com/raysan5/raylib/archive/refs/tags/${RAYLIB_VERSION}.tar.gz
+)
+FetchContent_MakeAvailable(raylib)
+set(BUILD_EXAMPLES OFF CACHE BOOL "" FORCE) # don't build the supplied examples
+
 if(APPLE)
     set(CMAKE_CXX_FLAGS "${CMAKE_CXX_FLAGS} -fsanitize=address")
 elseif(UNIX)
@@ -29,3 +39,5 @@ add_executable(
         paddle.cpp
 )
 target_link_libraries(breakout PRIVATE raylib glfw)
+
+target_compile_definitions(${PROJECT_NAME} PRIVATE ASSETS_PATH="${CMAKE_CURRENT_SOURCE_DIR}/data/")
