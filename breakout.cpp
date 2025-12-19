@@ -94,16 +94,31 @@ void draw()
         }
 
 
-        DrawRectangle(80, 250, 20, 35, { 80, 50, 20, 255 });
-        DrawRectangle(77, 235, 31, 60, { 255, 120, 0, 255 });
-        DrawRectangle(81, 238, 8, 8, { 255, 220, 0, 255 });
-        DrawCircleGradient(85, 240, 40, { 255, 200, 50, 80 }, { 0, 0, 0, 0 });
+        int torchL_X = 60;  //левый факел
+        int torchL_Y = 280;
 
-        int rightX = GetScreenWidth() - 90;
-        DrawRectangle(rightX, 250, 20, 35, { 80, 50, 20, 255 });
-        DrawRectangle(rightX - 3, 235, 31, 60, { 255, 120, 0, 255 });
-        DrawRectangle(rightX + 1, 238, 8, 8, { 255, 220, 0, 255 });
-        DrawCircleGradient(rightX + 5, 240, 40, { 255, 200, 50, 80 }, { 0, 0, 0, 0 });
+        DrawRectangle(torchL_X, torchL_Y, 30, 120, { 50, 35, 15, 255 });
+        DrawRectangle(torchL_X - 8, torchL_Y, 46, 25, { 30, 25, 10, 255 }); //рукоятка
+
+        DrawRectangle(torchL_X - 15, torchL_Y - 60, 60, 65, { 255, 80, 0, 255 });
+        DrawRectangle(torchL_X - 5, torchL_Y - 45, 40, 45, { 255, 160, 0, 255 });
+        DrawRectangle(torchL_X + 5, torchL_Y - 30, 20, 25, { 255, 255, 130, 255 }); //сам огонь
+
+        DrawCircleGradient(torchL_X + 15, torchL_Y - 20, 180, { 255, 130, 40, 90 }, { 0, 0, 0, 0 }); //свечение
+
+
+
+        int torchR_X = GetScreenWidth() - 110; //правый факел
+        int torchR_Y = 280;
+
+        DrawRectangle(torchR_X, torchR_Y, 30, 120, { 50, 35, 15, 255 });
+        DrawRectangle(torchR_X - 8, torchR_Y, 46, 25, { 30, 25, 10, 255 });
+
+        DrawRectangle(torchR_X - 15, torchR_Y - 60, 60, 65, { 255, 80, 0, 255 });
+        DrawRectangle(torchR_X - 5, torchR_Y - 45, 40, 45, { 255, 160, 0, 255 });
+        DrawRectangle(torchR_X + 5, torchR_Y - 30, 20, 25, { 255, 255, 130, 255 });
+
+        DrawCircleGradient(torchR_X + 15, torchR_Y - 20, 180, { 255, 130, 40, 90 }, { 0, 0, 0, 0 });
 
 
         DrawText("PLAY", 520, 420, 40, GOLD);
