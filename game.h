@@ -1,30 +1,7 @@
 #ifndef GAME_H
 #define GAME_H
 
-#include "raylib.h"
-#include <vector>
-
-// 1. Настройки экрана
-inline const int screen_width = 1280;
-inline const int screen_height = 720;
-
-// 2. Состояния игры
-enum GameState { menu_state, in_game_state, game_over_state, paused_state, victory_state  };
-extern GameState game_state; // Мы объявим её в основном файле
-
-// 3. Цвета
-inline Color bg_color = { 160, 190, 210, 255 };    // Серо-голубой
-inline Color wall_color = { 20, 50, 100, 255 };   // Темно-синий
-inline Color object_color = WHITE;                 // Мяч и платформа
-
-// 4. Уровень
-struct Level {
-    int rows;
-    int cols;
-    std::vector<char> data;
-};
-
-
+#include <cstddef>
 
 constexpr char VOID = ' ';
 constexpr char WALL = '#';
@@ -38,6 +15,13 @@ struct level {
     char* data = nullptr;
 };
 
+enum game_state {
+    menu_state,
+    in_game_state,
+    paused_state,
+    victory_state,
+    game_over_state // Добавляем это
+};
 
 inline char level_1_data[] = {
     '#', '#', '#', '#', '#', '#', '#', '#', '#',
@@ -84,5 +68,6 @@ inline level levels[level_count] = {
     level_1, level_2
 };
 
+inline game_state game_state = menu_state;
 
 #endif // GAME_H

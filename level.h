@@ -5,7 +5,6 @@
 
 #include "raylib.h"
 
-#include <cstddef>
 
 inline level current_level;
 inline size_t current_level_blocks;

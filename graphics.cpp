@@ -101,25 +101,29 @@ void derive_graphics_metrics()
     };
 }
 
-void draw_menu() {
+void draw_menu()
+{
     ClearBackground(BLACK);
 
-    // Цветной заголовок BREAKOUT
-    const char* title = "BREAKOUT";
-    Color rainbow[] = { RED, ORANGE, YELLOW, GREEN, BLUE, PURPLE, MAGENTA, GOLD };
-    int startX = screen_width / 2 - 350;
+    const Text game_title = {
+        "Breakout",
+        { 0.50f, 0.50f },
+        200.0f,
+        RED,
+        4.0f,
+        &menu_font
+    };
+    draw_text(game_title);
 
-    for (int i = 0; i < 8; i++) {
-        char buf[2] = { title[i], '\0' };
-        // Рисуем букву
-        DrawText(buf, startX + (i * 90), 150, 120, rainbow[i]);
-        // Рисуем цветную линию под ней
-        DrawRectangle(startX + (i * 90), 270, 85, 10, rainbow[i]);
-    }
-
-    // Кнопки меню (увеличенные)
-    DrawText("PLAY", screen_width/2 - 120, 450, 40, YELLOW);
-    DrawText("EXIT", screen_width/2 - 80, 520, 30, GRAY);
+    const Text game_subtitle = {
+        "Press Enter to Start",
+        { 0.50f, 0.65f },
+        32.0f,
+        WHITE,
+        4.0f,
+        &menu_font
+    };
+    draw_text(game_subtitle);
 }
 
 void draw_ui()
