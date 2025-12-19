@@ -40,31 +40,42 @@ void draw()
     draw_ui();
 }
 
-int main()
-{
-    SetConfigFlags(FLAG_VSYNC_HINT);
-    InitWindow(1280, 720, "Breakout");
+GameState game_state = menu_state; // Начальное состояние
+
+int main() {
+    InitWindow(screen_width, screen_height, "My Breakout");
     SetTargetFPS(60);
 
-    load_fonts();
-    load_textures();
-    load_level();
-    load_sounds();
-
     while (!WindowShouldClose()) {
-        BeginDrawing();
+        // ЛОГИКА ПЕРЕКЛЮЧЕНИЯ
+        if (game_state == menu_state) {
+            if (IsKeyPressed(KEY_ENTER)) game_state = in_game_state;
+        }
 
-        draw();
-        update();
+        // ОТРИСОВКА
+        BeginDrawing();
+        ClearBackground(BLACK);
+
+        switch (game_state) {
+        case menu_state:
+            // Вызываем отрисовку меню (код из прошлого сообщения)
+            draw_menu();
+            break;
+
+        case in_game_state:
+            // Тут вызываем отрисовку игры
+            // draw_level();
+            // draw_paddle();
+            // draw_ball();
+            break;
+
+        case game_over_state:
+            DrawText("GAME OVER", 400, 300, 50, RED);
+            break;
+        }
 
         EndDrawing();
     }
     CloseWindow();
-
-    unload_sounds();
-    unload_level();
-    unload_textures();
-    unload_fonts();
-
     return 0;
 }
