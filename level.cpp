@@ -5,7 +5,7 @@
 #include "paddle.h"
 #include "raylib.h"
 
-char* current_level_data = nullptr; // Инициализируем нулем
+char* current_level_data = nullptr;
 
 void load_level(const int offset)
 {
@@ -20,7 +20,6 @@ void load_level(const int offset)
     const size_t rows = levels[current_level_index].rows;
     const size_t columns = levels[current_level_index].columns;
 
-    // ИСПРАВЛЕНИЕ: Удаляем старую память, если она была выделена
     if (current_level_data != nullptr) {
         delete[] current_level_data;
         current_level_data = nullptr;
@@ -95,5 +94,5 @@ char& get_colliding_level_cell(const Vector2 pos, const Vector2 size, const char
             }
         }
     }
-    return get_level_cell(0, 0); // Возврат по умолчанию, чтобы не упало
+    return get_level_cell(0, 0);
 }

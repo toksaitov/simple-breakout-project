@@ -1,12 +1,9 @@
 #include "graphics.h"
-
 #include "assets.h"
 #include "ball.h"
 #include "level.h"
 #include "paddle.h"
-
 #include "raylib.h"
-
 #include <cmath>
 #include <iostream>
 #include <string>
@@ -103,13 +100,13 @@ void derive_graphics_metrics()
 
 void draw_menu()
 {
-    ClearBackground(BLACK);
+    ClearBackground({ 140, 110, 70, 255});
 
     const Text game_title = {
         "Breakout",
         { 0.50f, 0.50f },
         200.0f,
-        RED,
+        { 101, 67, 33, 255 },
         4.0f,
         &menu_font
     };
@@ -119,7 +116,7 @@ void draw_menu()
         "Press Enter to Start",
         { 0.50f, 0.65f },
         32.0f,
-        WHITE,
+        BLACK,
         4.0f,
         &menu_font
     };
@@ -129,42 +126,47 @@ void draw_menu()
 void draw_ui()
 {
     const Text level_counter = {
-        "LEVEL " + std::to_string(current_level_index + 1) + " OUT OF " + std::to_string(level_count),
-        { 0.5f, 0.0375f },
+        "LEVEL " + std::to_string(current_level_index + 1),
+        { 0.5f, 0.05f },
         48.0f,
-        WHITE,
+        BLACK,
         4.0f,
         &menu_font
     };
     draw_text(level_counter);
-
-    const Text boxes_remaining = {
-        "BLOCKS " + std::to_string(current_level_blocks),
-        { 0.5f, 0.9625f },
-        48.0f,
-        WHITE,
-        4.0f,
-        &menu_font
-    };
-    draw_text(boxes_remaining);
 }
 
 void draw_level()
 {
-    ClearBackground(BLACK);
-
     for (size_t row = 0; row < current_level.rows; ++row) {
         for (size_t column = 0; column < current_level.columns; ++column) {
             const char data = current_level.data[row * current_level.columns + column];
-            const float texture_x_pos = shift_to_center.x + static_cast<float>(column) * cell_size;
-            const float texture_y_pos = shift_to_center.y + static_cast<float>(row) * cell_size;
+            const float x = shift_to_center.x + static_cast<float>(column) * cell_size;
+            const float y = shift_to_center.y + static_cast<float>(row) * cell_size;
 
             switch (data) {
-            case WALL:
-                draw_image(wall_texture, texture_x_pos, texture_y_pos, cell_size);
+            case WALL: {
+
+                float x = shift_to_center.x + column * cell_size;
+
+                float y = shift_to_center.y + row * cell_size;
+
+                DrawRectangle(x, y, cell_size, cell_size, BROWN);
+                DrawRectangleLinesEx({ x, y, (float)cell_size, (float)cell_size }, 1, BROWN);
+
+                DrawLine(x, y + cell_size / 3, x + cell_size, y + cell_size / 3, BLACK);
+                DrawLine(x, y + 2 * cell_size / 3, x + cell_size, y + 2 * cell_size / 3, BLACK);
+                DrawLine(x + cell_size / 2, y, x + cell_size / 2, y + cell_size / 3, BLACK);
+                DrawLine(x + cell_size / 4, y + cell_size / 3, x + cell_size / 4, y + 2 * cell_size / 3, BLACK);
+                DrawLine(x + 3 * cell_size / 4, y + cell_size / 3, x + 3 * cell_size / 4, y + 2 * cell_size / 3, BLACK);
+
                 break;
+            }
             case BLOCKS:
-                draw_image(block_texture, texture_x_pos, texture_y_pos, cell_size);
+                DrawRectangle(x, y, cell_size, cell_size, { 230, 180, 50, 255 });
+                DrawRectangleLinesEx({ (float)x, (float)y, (float)cell_size, (float)cell_size }, 2, { 100, 70, 20, 255 });
+                DrawRectangle(x + 2, y + 2, cell_size - 4, 4, { 255, 230, 150, 200 });
+                DrawRectangle(x + 2, y + cell_size - 6, cell_size - 4, 4, { 160, 110, 30, 255 });
                 break;
             default:;
             }
@@ -172,33 +174,36 @@ void draw_level()
     }
 }
 
+void draw_frame()
+{
+    BeginDrawing();
+    ClearBackground({140, 110, 70, 255});
+
+    draw_level();
+    draw_paddle();
+    draw_ball();
+
+    EndDrawing();
+}
+
 void draw_paddle()
 {
-    const float texture_x_pos = shift_to_center.x + paddle_pos.x * cell_size;
-    const float texture_y_pos = shift_to_center.y + paddle_pos.y * cell_size;
-    draw_image(paddle_texture, texture_x_pos, texture_y_pos, paddle_size.x * cell_size, paddle_size.y * cell_size);
+    float x = shift_to_center.x + paddle_pos.x * cell_size;
+    float y = shift_to_center.y + paddle_pos.y * cell_size;
+    DrawRectangle(x, y, paddle_size.x * cell_size, paddle_size.y * cell_size, { 100, 80, 50, 255 });
 }
 
 void draw_ball()
 {
-    const float texture_x_pos = shift_to_center.x + ball_pos.x * cell_size;
-    const float texture_y_pos = shift_to_center.y + ball_pos.y * cell_size;
-    draw_sprite(ball_sprite, texture_x_pos, texture_y_pos, cell_size);
+    float x = shift_to_center.x + ball_pos.x * cell_size + cell_size / 2;
+    float y = shift_to_center.y + ball_pos.y * cell_size + cell_size / 2;
+    DrawCircle(x, y, ball_radius * cell_size, WHITE);
 }
 
 void draw_pause_menu()
 {
-    ClearBackground(BLACK);
-
-    const Text paused_title = {
-        "Press Escape to Resume",
-        { 0.50f, 0.50f },
-        32.0f,
-        WHITE,
-        4.0f,
-        &menu_font
-    };
-    draw_text(paused_title);
+    ClearBackground({ 245, 222, 179, 255 });
+    draw_text({ "PAUSED", { 0.5f, 0.5f }, 50.0f, BLACK, 4.0f, &menu_font });
 }
 
 void init_victory_menu()
@@ -221,40 +226,16 @@ void animate_victory_menu()
         if (victory_balls_pos[i].y + victory_balls_vel[i].y > screen_size.y || victory_balls_pos[i].y + victory_balls_vel[i].y < 0) {
             victory_balls_vel[i].y *= -1.0f;
         }
-        victory_balls_pos[i] = {
-            victory_balls_pos[i].x + victory_balls_vel[i].x,
-            victory_balls_pos[i].y + victory_balls_vel[i].y
-        };
+        victory_balls_pos[i].x += victory_balls_vel[i].x;
+        victory_balls_pos[i].y += victory_balls_vel[i].y;
     }
 }
 
 void draw_victory_menu()
 {
     animate_victory_menu();
-
-    DrawRectangleV({ 0.0f, 0.0f }, { screen_size.x, screen_size.y }, { 0, 0, 0, 50 });
-
-    for (const auto& [x, y] : victory_balls_pos) {
-        DrawCircleV({ x, y }, victory_balls_size, WHITE);
-    }
-
-    const Text victory_title = {
-        "Victory!",
-        { 0.50f, 0.50f },
-        100.0f,
-        RED,
-        4.0f,
-        &menu_font
-    };
-    draw_text(victory_title);
-
-    const Text victory_subtitle = {
-        "Press Enter to Restart",
-        { 0.50f, 0.65f },
-        32.0f,
-        WHITE,
-        4.0f,
-        &menu_font
-    };
-    draw_text(victory_subtitle);
+    ClearBackground({ 245, 222, 179, 255 });
+    for (const auto& [x, y] : victory_balls_pos)
+        DrawCircle(x, y, victory_balls_size, BLACK);
+    draw_text({ "VICTORY", { 0.5f, 0.5f }, 100.0f, { 165, 42, 42, 255 }, 4.0f, &menu_font });
 }

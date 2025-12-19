@@ -20,7 +20,7 @@ enum game_state {
     in_game_state,
     paused_state,
     victory_state,
-    game_over_state // Добавляем это
+    game_over_state
 };
 
 inline char level_1_data[] = {
@@ -69,5 +69,6 @@ inline level levels[level_count] = {
 };
 
 inline game_state game_state = menu_state;
+inline float ball_radius = 0.25f;
 
 #endif // GAME_H
