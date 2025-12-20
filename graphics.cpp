@@ -9,6 +9,8 @@
 #include <string>
 
 extern Vector2 crossbow_arrow_pos;
+extern Vector2 shuriken_pos;
+extern float shuriken_rotation;
 
 struct Text {
     std::string str;
@@ -162,6 +164,16 @@ void draw_level()
                 DrawLine(x + cell_size / 4, y + cell_size / 3, x + cell_size / 4, y + 2 * cell_size / 3, BLACK);
                 DrawLine(x + 3 * cell_size / 4, y + cell_size / 3, x + 3 * cell_size / 4, y + 2 * cell_size / 3, BLACK);
 
+                break;
+            }
+            case SHURIKEN: {
+                float sX = shuriken_pos.x * cell_size + shift_to_center.x + cell_size / 2.0f;
+                float sY = shuriken_pos.y * cell_size + shift_to_center.y + cell_size / 2.0f;
+
+                DrawPoly({ sX, sY }, 4, cell_size * 0.5f, shuriken_rotation, {192, 192, 192, 255});
+                DrawPoly({ sX, sY }, 4, cell_size * 0.5f, shuriken_rotation + 45.0f, GRAY);
+
+                DrawCircle((int)sX, (int)sY, 4, BLACK);
                 break;
             }
             case CROSSBOW: {
