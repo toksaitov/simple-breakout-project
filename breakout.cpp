@@ -17,6 +17,12 @@ void update()
     else if (game_state == in_game_state) {
         if (IsKeyPressed(KEY_ESCAPE)) game_state = paused_state;
 
+        if (IsKeyPressed(KEY_N)) {
+            load_level(1);
+            ball_vel = { ball_launch_vel_mag, -ball_launch_vel_mag };
+            TraceLog(LOG_INFO, "LEVEL CHANGED TO: %d", current_level_index + 1);
+        }
+
         if (IsKeyDown(KEY_A) || IsKeyDown(KEY_LEFT)) move_paddle(-paddle_speed);
         if (IsKeyDown(KEY_D) || IsKeyDown(KEY_RIGHT)) move_paddle(paddle_speed);
 
@@ -39,6 +45,7 @@ void update()
     else if (game_state == victory_state || game_state == paused_state) {
         if (IsKeyPressed(KEY_ENTER)) game_state = menu_state;
     }
+
 }
 
 void draw()

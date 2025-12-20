@@ -9,6 +9,7 @@ char* current_level_data = nullptr;
 
 void load_level(const int offset)
 {
+
     current_level_index += offset;
 
     if (current_level_index >= level_count) {
@@ -16,6 +17,8 @@ void load_level(const int offset)
         current_level_index = 0;
         return;
     }
+    if (current_level_index < 0) current_level_index = 0;
+
 
     const size_t rows = levels[current_level_index].rows;
     const size_t columns = levels[current_level_index].columns;
@@ -34,10 +37,18 @@ void load_level(const int offset)
             if (current_level_data[row * columns + column] == BLOCKS) {
                 ++current_level_blocks;
             }
+            current_level_data[row * columns + column] = levels[current_level_index].data[row * columns + column];
+            if (current_level_data[row * columns + column] == BLOCKS ||
+                current_level_data[row * columns + column] == SECRET) {
+                ++current_level_blocks;
+                }
         }
     }
 
     current_level = { rows, columns, current_level_data };
+    current_level.rows = rows;
+    current_level.columns = columns;
+    current_level.data = current_level_data;
 
     spawn_ball();
     spawn_paddle();

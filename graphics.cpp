@@ -8,6 +8,8 @@
 #include <iostream>
 #include <string>
 
+extern Vector2 crossbow_arrow_pos;
+
 struct Text {
     std::string str;
     Vector2 position = { 0.50f, 0.50f };
@@ -162,6 +164,66 @@ void draw_level()
 
                 break;
             }
+            case CROSSBOW: {
+                float cX = x + cell_size / 2.0f;
+                float cY = y + cell_size / 2.0f;
+
+                // арбалет
+                DrawRectangle((int)cX - 10, (int)y, 20, (int)cell_size, DARKGRAY); //ствол
+                DrawCircleSectorLines({cX, cY}, cell_size * 0.7f, 40, 140, 10, WHITE); // дуга
+
+                if (crossbow_arrow_pos.y > -1.0f) {
+                    float arrowX = crossbow_arrow_pos.x * cell_size + shift_to_center.x;
+                    float arrowY = crossbow_arrow_pos.y * cell_size + shift_to_center.y;
+
+                    DrawCircle((int)arrowX, (int)arrowY, 10, YELLOW); // наконечник стрелы
+                    DrawLineEx({arrowX, arrowY}, {arrowX, arrowY - 15}, 4, RED); // хвост
+                }
+                break;
+            }
+            case TELEPORT: {
+                float centerX = x + cell_size / 2;
+                float centerY = y + cell_size / 2;
+                float radiusX = cell_size * 0.25f;
+                float radiusY = cell_size * 0.45f;
+
+                DrawEllipse(centerX, centerY, radiusX + 2, radiusY + 2, VIOLET);
+                DrawEllipse(centerX, centerY, radiusX, radiusY, BLUE);
+                DrawEllipse(centerX, centerY, radiusX * 0.5f, radiusY * 0.7f, PURPLE);
+                break;
+            }
+            case BOMB: {
+                float centerX = x + cell_size / 2;
+                float centerY = y + cell_size / 2 + 2;
+                float radius = cell_size * 0.35f;
+
+                DrawLineEx({centerX, centerY - radius}, {centerX + 5, centerY - radius - 8}, 2, BLACK);
+
+                DrawRectangle(centerX + 3, centerY - radius - 12, 6, 6, YELLOW);
+                DrawRectangle(centerX + 5, centerY - radius - 10, 2, 2, RED);
+                DrawCircle(centerX, centerY, radius, { 45, 50, 55, 255 });
+                DrawRectangle(centerX - 5, centerY - radius - 2, 10, 4, { 30, 35, 40, 255 });
+                DrawEllipse(centerX - radius * 0.4f, centerY - radius * 0.4f, radius * 0.2f, radius * 0.3f, { 255, 255, 255, 180 });
+                DrawCircleLines(centerX, centerY, radius, BLACK);
+
+                break;
+            }
+            case SECRET: {
+
+                float x = shift_to_center.x + column * cell_size;
+
+                float y = shift_to_center.y + row * cell_size;
+
+                DrawRectangle(x, y, cell_size, cell_size, BROWN);
+                DrawRectangleLinesEx({ x, y, (float)cell_size, (float)cell_size }, 1, BROWN);
+
+                DrawLine(x, y + cell_size / 3, x + cell_size, y + cell_size / 3, BLACK);
+                DrawLine(x, y + 2 * cell_size / 3, x + cell_size, y + 2 * cell_size / 3, BLACK);
+                DrawLine(x + cell_size / 2, y, x + cell_size / 2, y + cell_size / 3, BLACK);
+                DrawLine(x + cell_size / 4, y + cell_size / 3, x + cell_size / 4, y + 2 * cell_size / 3, BLACK);
+                DrawLine(x + 3 * cell_size / 4, y + cell_size / 3, x + 3 * cell_size / 4, y + 2 * cell_size / 3, BLACK);
+                break;
+            }
             case BLOCKS:
                 DrawRectangle(x, y, cell_size, cell_size, { 230, 180, 50, 255 });
                 DrawRectangleLinesEx({ (float)x, (float)y, (float)cell_size, (float)cell_size }, 2, { 100, 70, 20, 255 });
@@ -182,6 +244,15 @@ void draw_frame()
     draw_level();
     draw_paddle();
     draw_ball();
+
+    if (game_state == game_over_state) {
+        float bX = shift_to_center.x + ball_pos.x * cell_size + cell_size / 2;
+        float bY = shift_to_center.y + ball_pos.y * cell_size + cell_size / 2;
+
+        // Рисуем несколько кругов для эффекта вспышки
+        DrawCircle(bX, bY, cell_size * 1.5f, { 255, 200, 0, 150 }); // Оранжевый свет
+        DrawCircle(bX, bY, cell_size * 0.8f, { 255, 255, 255, 200 }); // Белое ядро
+    }
 
     EndDrawing();
 }
